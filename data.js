@@ -162,7 +162,7 @@ window.WRAPPED = {
       "text": "Merhaba Edanur Hanım, Hızlı desteğiniz için çok teşekkür ederim. İyi çalışmalar dilerim.",
       "kind": "musteri",
       "wall": "Edanur",
-      "short": "hızlı desteğiniz için çok teşekkür ederim. İyi çalışmalar dilerim."
+      "short": "Merhaba Edanur Hanım, Hızlı desteğiniz için çok teşekkür ederim. İyi çalışmalar dilerim."
     },
     {
       "customer": "Uygar Aksaz",
@@ -170,7 +170,7 @@ window.WRAPPED = {
       "text": "Merhaba Hidayet Bey, Teşekkürler incelemeniz için. Ticketı kapatıyorum. İyi çalışmalar.",
       "kind": "musteri",
       "wall": "Hidayet",
-      "short": "teşekkürler incelemeniz için. Ticketı kapatıyorum. İyi çalışmalar."
+      "short": "Merhaba Hidayet Bey, Teşekkürler incelemeniz için. Ticketı kapatıyorum. İyi çalışmalar."
     },
     {
       "customer": "Serhat Çelik",
@@ -178,7 +178,7 @@ window.WRAPPED = {
       "text": "Merhaba Selçuk Bey, Planlama ve bilgilendirme için çok teşekkür ederim. İyi çalışmalar dilerim.",
       "kind": "musteri",
       "wall": "Selçuk",
-      "short": "planlama ve bilgilendirme için çok teşekkür ederim. İyi çalışmalar dilerim."
+      "short": "Merhaba Selçuk Bey, Planlama ve bilgilendirme için çok teşekkür ederim. İyi çalışmalar dilerim."
     },
     {
       "customer": "Sanan Samandarli",
@@ -186,7 +186,7 @@ window.WRAPPED = {
       "text": "Evet, az önce baktım, her şey yolunda gibi. Teşekkür ederim.",
       "kind": "musteri",
       "wall": "Özgür",
-      "short": "az önce baktım, her şey yolunda gibi. Teşekkür ederim."
+      "short": "Evet, az önce baktım, her şey yolunda gibi. Teşekkür ederim."
     },
     {
       "customer": "Ismail Hakki Sonmez",
@@ -194,15 +194,15 @@ window.WRAPPED = {
       "text": "Ulaşmak istediğimiz sonuca test ortamında ulaştık teşekkürler",
       "kind": "musteri",
       "wall": "Hidayet",
-      "short": "ulaşmak istediğimiz sonuca test ortamında ulaştık teşekkürler"
+      "short": "Ulaşmak istediğimiz sonuca test ortamında ulaştık teşekkürler"
     },
     {
-      "customer": "Mertkan Tuna",
-      "project": "HOMM",
-      "text": "Merhabalar Ayça hanım, hızlı reaksiyonunuz için teşekkürler. Testlerimizi gerçekleştirdik, şu anlık bir terslik bulunmuyor.",
+      "customer": "Ercan Polat",
+      "project": "AKINSOFT",
+      "text": "Teşekkürler. Çok güzel oldu.",
       "kind": "ekip",
       "wall": "Selin Ayça",
-      "short": "hızlı reaksiyonunuz için teşekkürler. Testlerimizi gerçekleştirdik, şu anlık bir terslik bulunmuyor."
+      "short": "Teşekkürler. Çok güzel oldu."
     },
     {
       "customer": "Mehmet Binici",
@@ -210,7 +210,7 @@ window.WRAPPED = {
       "text": "Merhabalar Sefa bey, Log Shipping ve uyarı mekanizmasının kurulması çok güzel olmuş. Yedekleme süreçlerimizin kesintisiz takip edilebilmesi bizim için oldukça değerli. Emeğinize sağlık.",
       "kind": "ekip",
       "wall": "Sefa",
-      "short": "log Shipping ve uyarı mekanizmasının kurulması çok güzel olmuş. Yedekleme süreçlerimizin kesintisiz takip edilebilmesi bizim için oldukça değerli. Emeğinize sağlık."
+      "short": "Merhabalar Sefa bey, Log Shipping ve uyarı mekanizmasının kurulması çok güzel olmuş. Yedekleme süreçlerimizin kesintisiz takip edilebilmesi bizim için oldukça değerli. Emeğinize sağlık."
     },
     {
       "customer": "Fatima Dashdamirova",
@@ -218,7 +218,7 @@ window.WRAPPED = {
       "text": "Merhabalar Özgür bey, geri dönüşünüz ve ilginiz için teşekkür ederiz. Değerlendirmenizin olumlu sonuçlanmasını umuyoruz.",
       "kind": "musteri",
       "wall": "Özgür",
-      "short": "geri dönüşünüz ve ilginiz için teşekkür ederiz. Değerlendirmenizin olumlu sonuçlanmasını umuyoruz."
+      "short": "Merhabalar Özgür bey, geri dönüşünüz ve ilginiz için teşekkür ederiz. Değerlendirmenizin olumlu sonuçlanmasını umuyoruz."
     },
     {
       "customer": "Kevser Saltık",
@@ -226,7 +226,7 @@ window.WRAPPED = {
       "text": "Merhaba Kaan Bey, belirttiğiniz işlemleri gerçekleştirdik. Sorun giderildi. Teşekkür ederim.",
       "kind": "musteri",
       "wall": "Kaan",
-      "short": "belirttiğiniz işlemleri gerçekleştirdik. Sorun giderildi. Teşekkür ederim."
+      "short": "Merhaba Kaan Bey, belirttiğiniz işlemleri gerçekleştirdik. Sorun giderildi. Teşekkür ederim."
     },
     {
       "customer": "Kaan Verdioğlu",
@@ -234,7 +234,7 @@ window.WRAPPED = {
       "text": "Merhaba Sedat Bey, elinize sağlık çok teşekkürler. App'i de kontrol ettim, sorun yok.",
       "kind": "musteri",
       "wall": "Sedat",
-      "short": "elinize sağlık çok teşekkürler. App'i de kontrol ettim, sorun yok."
+      "short": "Merhaba Sedat Bey, elinize sağlık çok teşekkürler. App'i de kontrol ettim, sorun yok."
     },
     {
       "customer": "Serhat Çelik",
@@ -242,7 +242,7 @@ window.WRAPPED = {
       "text": "Merhaba Esra Hanım, düzenlemiş olduğumuz toplantı ve değerli katkılarınız için teşekkür ederim.",
       "kind": "musteri",
       "wall": "Esra",
-      "short": "düzenlemiş olduğumuz toplantı ve değerli katkılarınız için teşekkür ederim."
+      "short": "Merhaba Esra Hanım, düzenlemiş olduğumuz toplantı ve değerli katkılarınız için teşekkür ederim."
     },
     {
       "customer": "Hüsnü Kutluay",
@@ -250,7 +250,7 @@ window.WRAPPED = {
       "text": "Süleyman bey merhaba, test SSO'nun prod yüzünde kontrol sağlandı ve bir sorun görülmedi. Teşekkürler.",
       "kind": "musteri",
       "wall": "Süleyman",
-      "short": "test SSO'nun prod yüzünde kontrol sağlandı ve bir sorun görülmedi. Teşekkürler."
+      "short": "Süleyman bey merhaba, test SSO'nun prod yüzünde kontrol sağlandı ve bir sorun görülmedi. Teşekkürler."
     },
     {
       "customer": "Hüsnü Kutluay",
@@ -258,7 +258,7 @@ window.WRAPPED = {
       "text": "Serdar hocam merhaba, elinize sağlık. Pazar günü prod SSO için de desteğinizi rica ediyoruz.",
       "kind": "musteri",
       "wall": "Serdar",
-      "short": "elinize sağlık. Pazar günü prod SSO için de desteğinizi rica ediyoruz."
+      "short": "Serdar hocam merhaba, elinize sağlık. Pazar günü prod SSO için de desteğinizi rica ediyoruz."
     },
     {
       "customer": "Yağmur Işık",
@@ -266,7 +266,7 @@ window.WRAPPED = {
       "text": "Merhaba Emirhan Bey, sunucular tarafımızca kontrollü şekilde kapatılmıştır. Teşekkür ederiz.",
       "kind": "musteri",
       "wall": "Emirhan",
-      "short": "sunucular tarafımızca kontrollü şekilde kapatılmıştır. Teşekkür ederiz."
+      "short": "Merhaba Emirhan Bey, sunucular tarafımızca kontrollü şekilde kapatılmıştır. Teşekkür ederiz."
     },
     {
       "customer": "Ziraat Katılım Bankası",
@@ -274,7 +274,7 @@ window.WRAPPED = {
       "text": "Yasin Bey, kıymetli destekleriniz için teşekkür ederiz. NonProd ortamlarda upgrade işlemi tamamlanmıştır.",
       "kind": "musteri",
       "wall": "Yasin",
-      "short": "kıymetli destekleriniz için teşekkür ederiz. NonProd ortamlarda upgrade işlemi tamamlanmıştır."
+      "short": "Yasin Bey, kıymetli destekleriniz için teşekkür ederiz. NonProd ortamlarda upgrade işlemi tamamlanmıştır."
     },
     {
       "customer": "Mehmet Dama",
@@ -282,7 +282,7 @@ window.WRAPPED = {
       "text": "Muhammet Bey, evet şimdi Async taraftaki işlemlerimizde hata almıyoruz. Teşekkürler.",
       "kind": "musteri",
       "wall": "Muhammet",
-      "short": "evet şimdi Async taraftaki işlemlerimizde hata almıyoruz. Teşekkürler."
+      "short": "Muhammet Bey, evet şimdi Async taraftaki işlemlerimizde hata almıyoruz. Teşekkürler."
     }
   ],
   "team": [
