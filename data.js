@@ -197,12 +197,12 @@ window.WRAPPED = {
       "short": "Ulaşmak istediğimiz sonuca test ortamında ulaştık teşekkürler"
     },
     {
-      "customer": "Ercan Polat",
-      "project": "AKINSOFT",
-      "text": "Teşekkürler. Çok güzel oldu.",
+      "customer": "Mertkan Tuna",
+      "project": "HOMM",
+      "text": "Merhabalar Ayça hanım, hızlı reaksiyonunuz için teşekkürler. Testlerimizi gerçekleştirdik, şu anlık bir terslik bulunmuyor.",
       "kind": "ekip",
       "wall": "Selin Ayça",
-      "short": "Teşekkürler. Çok güzel oldu."
+      "short": "Merhabalar Ayça hanım, hızlı reaksiyonunuz için teşekkürler. Testlerimizi gerçekleştirdik, şu anlık bir terslik bulunmuyor."
     },
     {
       "customer": "Mehmet Binici",
