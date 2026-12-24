@@ -1453,19 +1453,36 @@ bgm.addEventListener('loadedmetadata', enableMusicMode);
 bgm.addEventListener('canplay', enableMusicMode);
 fin.addEventListener('loadedmetadata', function(){ if(musicMode) buildCues(); });
 
+var BGM_SES = 0.55, FIN_SES = 0.75;
+
+/* DİKKAT: ses geçişleri (finale'e devir, kapanıştaki kısılma) requestAnimationFrame
+   döngüsü. Önceden iptal edilemiyorlardı: kapanışta müzik kısılıp durduruluyor,
+   sonra ok tuşuyla geri dönülünce kimse sesi geri açmıyordu -> finale sessiz
+   kalıyordu. Ayrıca süren bir geçiş, geri sarıldıktan sonra da sesi kısmaya
+   devam ediyordu. Her geçişin kimliği var; yenisi başlayınca eskisi kendini bırakır. */
+var sesIsi = 0;
+function sesGecis(adim, dur){
+  var id = ++sesIsi, st = performance.now();
+  (function f(now){
+    if(id !== sesIsi) return;              // yeni bir geçiş başladı, bu iptal
+    var p = Math.min(1, (now - st) / dur);
+    adim(p);
+    if(p < 1) requestAnimationFrame(f);
+  })(performance.now());
+}
+function sesCal(a){ var pr = a.play(); if(pr && pr.catch) pr.catch(function(){}); }
+
 function startFinale(){
   if(finaleOn) return;
   finaleOn = true;
   fin.volume = 0; fin.currentTime = 0;
-  var pr = fin.play();
-  if(pr && pr.catch) pr.catch(function(){});
-  var st = performance.now(), dur = 8*BEAT, v0 = bgm.volume;
-  (function f(now){
-    var p = Math.min(1,(now-st)/dur);
-    bgm.volume = v0*(1-p);
-    fin.volume  = p * 0.75;
-    if(p<1) requestAnimationFrame(f); else bgm.pause();
-  })(performance.now());
+  sesCal(fin);
+  var v0 = bgm.volume;
+  sesGecis(function(p){
+    bgm.volume = v0 * (1 - p);
+    fin.volume = p * FIN_SES;
+    if(p === 1) bgm.pause();
+  }, 8*BEAT);
 }
 
 function show(i){
@@ -1541,12 +1558,21 @@ requestAnimationFrame(frame);
 function seekTo(i){
   if(!musicMode || !cues.length) return;
   var t = cues[i];
+  sesIsi++;                                  // süren geçiş varsa iptal
   if(t >= FINALE_AT){
-    if(!finaleOn) startFinale();
+    if(!finaleOn){
+      startFinale();
+    } else {
+      // finale zaten açık: kapanışta kısılmış olabilir, sesi geri aç
+      fin.volume = FIN_SES;
+      if(!paused && fin.paused) sesCal(fin);
+      if(!bgm.paused) bgm.pause();
+    }
     fin.currentTime = Math.max(0, t - FINALE_AT);
   } else {
-    if(finaleOn){ finaleOn = false; fin.pause(); bgm.volume = 0.55;
-                  bgm.play().catch(function(){}); }
+    if(finaleOn){ finaleOn = false; fin.pause(); }
+    bgm.volume = BGM_SES;
+    if(!paused && bgm.paused) sesCal(bgm);
     bgm.currentTime = t;
   }
 }
@@ -1567,18 +1593,21 @@ function togglePause(){
   paused = !paused;
   if(!paused) t0 = performance.now() - elapsed;
   if(paused){ bgm.pause(); fin.pause(); }
-  else { (finaleOn ? fin : bgm).play().catch(function(){}); }
+  else {
+    var a = finaleOn ? fin : bgm;
+    if(a.volume < 0.02) a.volume = finaleOn ? FIN_SES : BGM_SES;   // kısılmış kalmasın
+    sesCal(a);
+  }
   document.getElementById('paused').classList.toggle('on', paused);
 }
 function fadeOut(){
   var a = finaleOn ? fin : bgm;              // finale çalıyorsa onu kıs
   if(a.paused) return;
-  var v0 = a.volume, st = performance.now(), dur = 12*BEAT;
-  (function f(now){
-    var p = Math.min(1,(now-st)/dur);
-    a.volume = v0*(1-p);
-    if(p<1) requestAnimationFrame(f); else a.pause();
-  })(performance.now());
+  var v0 = a.volume;
+  sesGecis(function(p){
+    a.volume = v0 * (1 - p);
+    if(p === 1) a.pause();
+  }, 12*BEAT);
 }
 
 document.addEventListener('keydown', function(e){
@@ -1637,7 +1666,7 @@ document.getElementById('mute').addEventListener('click', function(e){ e.stopPro
 function start(){
   document.getElementById('start').style.display = 'none';
   running = true;
-  bgm.volume = 0.55;
+  bgm.volume = BGM_SES;
   bgm.currentTime = 0;
   // music.mp3 yoksa/çalamıyorsa eski sabit süreli akış devrede kalır.
   bgm.play().then(enableMusicMode).catch(function(){});
