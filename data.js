@@ -277,7 +277,7 @@ window.WRAPPED = {
       "short": "kıymetli destekleriniz için teşekkür ederiz. NonProd ortamlarda upgrade işlemi tamamlanmıştır."
     },
     {
-      "customer": "Mikrokom",
+      "customer": "Mehmet Dama",
       "project": "MİKROKOM",
       "text": "Muhammet Bey, evet şimdi Async taraftaki işlemlerimizde hata almıyoruz. Teşekkürler.",
       "kind": "musteri",
