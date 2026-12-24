@@ -1,0 +1,19 @@
+# Sunuma girmeyen dosyalar. Burası GitHub Pages'e yayınlanan klasör:
+# sadece index.html'in ve data.js'in gerçekten çağırdığı dosyalar yukarı çıksın.
+.DS_Store
+
+# Tasarım sırasında alınmış ekran görüntüleri
+Ekran Resmi *.png
+
+# Örnek veri (gerçek data.js yayınlanıyor)
+data.sample.js
+
+# Eski müzik sürümü
+assets/finale.mp3.old
+
+# Logonun vektörel ana kaynağı ve web'de kullanılmayan kopyaları
+assets/bisoft-logo-r.pdf
+assets/*@4x.png
+assets/logo.png
+assets/logo-icon.png
+assets/logo-icon-light.png
