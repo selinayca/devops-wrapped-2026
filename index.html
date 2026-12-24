@@ -409,6 +409,43 @@ body{
   letter-spacing:.12em;padding:calc(var(--u) * .8) calc(var(--u) * 2);border-radius:99px;
 }
 #confetti{position:absolute;inset:0;z-index:35;pointer-events:none}
+
+/* ---------- telefon: dikey ekran ----------
+   Sunum 16:9 tasarlandı; dikey telefonda bu oran ekranın ortasında ince bir
+   şerit bırakıyor ve yazılar okunmuyordu. Dikeyde sahne tüm ekranı kaplıyor
+   ve --u sahne YÜKSEKLİĞİ yerine GENİŞLİĞİNE bağlanıyor: böylece satır
+   uzunluğu 90u'ya iniyor, punto yaklaşık iki katına çıkıyor.
+   Yatay (projeksiyon, laptop) görünüme hiç dokunmuyor. */
+@media (orientation:portrait){
+  #stage{width:100vw;height:100vh;height:100dvh;--u:1.1cqw}
+  .scene{padding:calc(var(--u) * 8) calc(var(--u) * 6)}
+
+  .lead{max-width:88cqw}
+
+  /* kişi kartı: karakter üstte, yazılar altında */
+  .person{grid-template-columns:1fr;gap:calc(var(--u) * 3);justify-items:start}
+  .person .av{width:calc(var(--u) * 34);height:calc(var(--u) * 34)}
+  .person .nm{font-size:calc(var(--u) * 7.5)}
+  .person .note{max-width:88cqw}
+
+  /* CHOOSE YOUR PLAYER: 15 panel tek sıraya sığmaz, alt alta sarsın */
+  .secSira{flex-wrap:wrap;justify-content:center;padding:0 calc(var(--u) * 2)}
+  .secP{flex:0 0 calc(var(--u) * 13);height:calc(var(--u) * 19)}
+
+  /* tahmin seçenekleri yan yana sığmıyor */
+  .opts{flex-direction:column;gap:calc(var(--u) * 1.8)}
+
+  /* teşekkür duvarı tek sütun */
+  .wcard{flex:0 1 100%;min-width:0}
+  .wcard p{font-size:calc(var(--u) * 2.8)}
+
+  /* ay etiketleri yan yana sığmıyor: dikey yazılsın */
+  .chart{height:calc(var(--u) * 46)}
+  .chart .lb{writing-mode:vertical-rl;font-size:calc(var(--u) * 2.4)}
+
+  .stats{gap:calc(var(--u) * 3.5)}
+  .quote p{font-size:calc(var(--u) * 4)}
+}
 </style>
 </head>
 <body>
@@ -426,7 +463,7 @@ body{
     <img src="assets/logo-light.png" alt="Bisoft">
     <h1>DevOps &amp; DBA<br>Wrapped <span style="color:var(--brand-lime-bright)">2026</span></h1>
     <button id="startBtn">Başla ▶</button>
-    <p>Ok tuşları: ileri/geri · Boşluk: duraklat · F: tam ekran</p>
+    <p id="ipucu">Ok tuşları: ileri/geri · Boşluk: duraklat · F: tam ekran</p>
   </div>
 </div>
 
@@ -1572,10 +1609,21 @@ document.addEventListener('keydown', function(e){
   }
   else if(e.key === 'm' || e.key === 'M'){ toggleMute(); }
 });
+/* Telefonda klavye yok: dokunmatik ekranda sol kenar geri, geri kalanı ileri.
+   Fare/projeksiyonda davranış değişmesin diye sadece pointer:coarse'da. */
+var dokunmatik = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+if(dokunmatik){
+  var ip = document.getElementById('ipucu');
+  if(ip) ip.textContent = 'Sağa dokun: ileri · Sol kenara dokun: geri';
+}
 stage.addEventListener('click', function(e){
   if(!running) return;
   // başlat butonunun tıklaması buraya sızıp ilk sahneyi atlamasın
   if(e.target.closest('#mute') || e.target.closest('#start')) return;
+  if(dokunmatik){
+    var r = stage.getBoundingClientRect();
+    if(e.clientX - r.left < r.width * 0.3){ prev(); return; }
+  }
   next();
 });
 
